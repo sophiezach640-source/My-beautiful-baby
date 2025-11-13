@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Beautiful Baby ❤</title>
+
+<!-- Cursive Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    font-family: 'Dancing Script', cursive;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to top, #ffe5e8, #ffb6c1, #ffd6d9);
+    overflow-x: hidden;
+    height: 100vh;
+    position: relative;
+  }
+
+  /* Glowing animation for notes */
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 10px #c678ff, 0 0 20px #a64dff; }
+    50% { box-shadow: 0 0 20px #c678ff, 0 0 30px #a64dff; }
+  }
+
+  /* Left love note */
+  .notes {
+    position: fixed;
+    top: 30px;
+    left: 30px;
+    width: 250px;
+    height: calc(100vh - 60px);
+    background: rgba(255, 192, 203, 0.1);
+    padding: 20px;
+    border-radius: 12px;
+    overflow-y: auto;
+    border: 2px solid #c678ff;
+    animation: glow 2s infinite alternate;
+    z-index: 5;
+  }
+
+  .notes h2 {
+    color: #ff4d7a;
+    margin-top: 0;
+    font-weight: 700;
+    font-size: 26px;
+  }
+
+  .notes p {
+    color: #ff4d7a;
+    line-height: 1.4;
+    font-size: 20px;
+  }
+
+  /* Top-right note */
+  .top-right-note {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    width: 300px;
+    max-height: 220px;
+    background: rgba(255, 192, 203, 0.15);
+    padding: 15px;
+    border-radius: 12px;
+    overflow-y: auto;
+    z-index: 5;
+    border: 2px solid #c678ff;
+    animation: glow 2s infinite alternate;
+  }
+
+  .top-right-note h3 {
+    margin-top: 0;
+    color: #ff4d7a;
+    font-weight: 700;
+    font-size: 24px;
+  }
+
+  .top-right-note p {
+    color: #ff4d7a;
+    line-height: 1.4;
+    font-size: 20px;
+  }
+
+  /* Gallery grid */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 50px;
+    padding: 100px 380px 280px 380px; /* Extra bottom padding to keep above water */
+    justify-items: center;
+    box-sizing: border-box;
+    z-index: 4; /* ABOVE water */
+    position: relative;
+  }
+
+  .img-wrapper {
+    width: 200px;
+    height: 200px;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    position: relative;
+  }
+
+  .img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .img-wrapper:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #ff77aa, 0 0 30px #ffb6c1;
+  }
+
+  /* Floating hearts & smiles */
+  .animated-heart, .animated-smile, .floating-love {
+    position: absolute;
+    animation: floatUp linear infinite;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .animated-heart svg {
+    width: 40px;
+    height: 40px;
+    fill: #ff4d7a;
+    filter: drop-shadow(0 0 8px #ff99cc);
+    animation: pulse 1.5s infinite alternate;
+  }
+
+  .animated-smile svg {
+    width: 42px;
+    height: 42px;
+    fill: #ffb6c1;
+    filter: drop-shadow(0 0 8px #ff99cc);
+    animation: spin 3s linear infinite;
+  }
+
+  .floating-love {
+    color: #ff4d7a;
+    font-size: 22px;
+    font-weight: bold;
+    text-shadow: 0 0 10px #ff99cc;
+    animation: floatUp 6s linear infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.3); }
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 0.9; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-150px) scale(1.2); opacity: 0; }
+  }
+
+  /* Sunset sun */
+  .sunset-sun {
+    position: fixed;
+    top: 10%;
+    left: 50%;
+    width: 320px;
+    height: 320px;
+    margin-left: -160px;
+    background: radial-gradient(circle at 40% 40%, #fff5cc, #ffd26a, #ff8a33);
+    border-radius: 50%;
+    box-shadow: 0 0 150px 50px rgba(255, 160, 60, 0.5);
+    animation: sunGlow 6s ease-in-out infinite alternate;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  @keyframes sunGlow {
+    0% { box-shadow: 0 0 100px 40px rgba(255, 180, 80, 0.6); }
+    100% { box-shadow: 0 0 200px 70px rgba(255, 130, 40, 0.9); }
+  }
+
+  /* Floating hearts inside sun */
+  .sunset-sun .inner-heart {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0.9;
+    animation: floatHeart 4.5s ease-in-out infinite;
+  }
+
+  @keyframes floatHeart {
+    0% { transform: translateX(-50%) translateY(0) scale(0.7); opacity: 0.8; }
+    70% { transform: translateX(-50%) translateY(-150px) scale(1.2); }
+    100% { transform: translateX(-50%) translateY(-280px) scale(0.8); opacity: 0; }
+  }
+
+  /* Animated water */
+  .wave {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 200%;
+    height: 40vh;
+    background: rgba(135, 206, 235, 0.7);
+    border-radius: 43%;
+    animation: waveMove 10s linear infinite;
+    z-index: 1;
+  }
+
+  .wave:nth-child(2) {
+    bottom: 0;
+    animation-duration: 14s;
+    opacity: 0.7;
+  }
+
+  @keyframes waveMove {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* Floating water text */
+  .water-text {
+    position: fixed;
+    bottom: 22vh;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Dancing Script', cursive;
+    font-size: 52px;
+    color: #fff0f5;
+    text-shadow: 0 0 20px #ff99cc, 0 0 40px #ff4d7a;
+    animation: floatWater 6s ease-in-out infinite;
+    z-index: 3;
+    opacity: 0.95;
+  }
+
+  @keyframes floatWater {
+    0%, 100% { transform: translateX(-50%) translateY(0) rotate(-2deg); }
+    50% { transform: translateX(-50%) translateY(-10px) rotate(2deg); }
+  }
+
+  /* Reflection text */
+  .water-reflection {
+    position: fixed;
+    bottom: 18vh;
+    left: 50%;
+    transform: translateX(-50%) scaleY(-1);
+    font-family: 'Dancing Script', cursive;
+    font-size: 52px;
+    color: rgba(255, 200, 230, 0.25);
+    text-shadow: 0 0 8px rgba(255, 160, 200, 0.4);
+    filter: blur(1px);
+    opacity: 0.4;
+    z-index: 2;
+    animation: rippleReflection 6s ease-in-out infinite;
+  }
+
+  @keyframes rippleReflection {
+    0%, 100% { transform: translateX(-50%) scaleY(-1) translateY(2px); opacity: 0.35; }
+    50% { transform: translateX(-50%) scaleY(-1) translateY(6px); opacity: 0.5; }
+  }
+
+  /* Cartoon dolphins & sharks */
+  .sea-creature {
+    position: fixed;
+    bottom: 12vh;
+    width: 80px;
+    height: 40px;
+    background: none;
+    fill: #b0e0e6;
+    opacity: 0.8;
+    animation: swim 20s linear infinite;
+    z-index: 2;
+  }
+
+  .sea-creature.shark { width: 100px; fill: #7ec8e3; animation-duration: 25s; }
+
+  @keyframes swim {
+    0% { left: -120px; transform: scaleX(1); }
+    50% { transform: scaleX(1.1); }
+    100% { left: 110vw; transform: scaleX(1); }
+  }
+</style>
+</head>
+<body>
+
+<audio autoplay loop>
+  <source src="Music2.mp3" type="audio/mpeg">
+</audio>
+
+<div class="sunset-sun"></div>
+
+<div class="notes">
+  <h2>I love you 💌</h2>
+  <p>Haiiii baby you know I love you so very much I can't get you off of my mind, everyday with you makes me smile brighter every moment you don't know how much you matter to me forever and ever baby you are amazing and I am honestly proud of you for being able to keep calm about and with what people have done and continue to do I'm so happy I get to call you mine forever and ever I love you so so so so much kisses mwahmwahmwah.</p>
+</div>
+
+<div class="top-right-note">
+  <h3>Just Yappin 💖</h3>
+  <p>Haiiiiii baby I wanted to tell you that I love you so freaking much and making this has at least a hope of how much you can tell I love you the truth is love is a useless word when it comes to trying to tell you how much I truly adore and love you XoXo -Zach :3333</p>
+</div>
+
+<!-- Waves -->
+<div class="wave"></div>
+<div class="wave"></div>
+
+<!-- Floating water text -->
+<div class="water-text">V + Z = love 💖</div>
+<div class="water-reflection">V + Z = love 💖</div>
+
+<!-- Gallery (ABOVE water) -->
+<div class="gallery">
+  <div class="img-wrapper"><img src="My sweet girl.jpg" alt="Us 1"></div>
+  <div class="img-wrapper"><img src="My love.jpg" alt="Us 2"></div>
+  <div class="img-wrapper"><img src="My beautiful girl.jpg" alt="Us 3"></div>
+  <div class="img-wrapper"><img src="My baby.jpg" alt="Us 4"></div>
+  <div class="img-wrapper"><img src="Mwahhhh.jpg" alt="Us 5"></div>
+  <div class="img-wrapper"><img src="Kisses.jpg" alt="Us 6"></div>
+  <div class="img-wrapper"><img src="I love you.jpg" alt="Us 7"></div>
+  <div class="img-wrapper"><img src="baby.jpg" alt="Us 8"></div>
+  <div class="img-wrapper"><img src="Adorable.jpg" alt="Us 9"></div>
+</div>
+
+<script>
+function createAnimatedElement() {
+  const types = ['heart', 'smile', 'love'];
+  const type = types[Math.floor(Math.random() * types.length)];
+  const elem = document.createElement('div');
+
+  elem.style.left = Math.random() * window.innerWidth + 'px';
+  elem.style.top = (Math.random() * 250) + 'px';
+  elem.style.animationDuration = (4 + Math.random() * 4) + 's';
+
+  if (type === 'heart') {
+    elem.classList.add('animated-heart');
+    elem.innerHTML = `<svg viewBox="0 0 32 29.6"><path d="M23.6,0c-2.9,0-5.4,1.7-6.6,4.1..."/></svg>`;
+  } else if (type === 'smile') {
+    elem.classList.add('animated-smile');
+    elem.innerHTML = `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30".../></svg>`;
+  } else {
+    elem.classList.add('floating-love');
+    elem.innerText = 'Love You';
+  }
+
+  document.body.appendChild(elem);
+  setTimeout(() => elem.remove(), 8000);
+}
+setInterval(createAnimatedElement, 600);
+
+// Hearts inside sun
+function createSunHeart() {
+  const sun = document.querySelector('.sunset-sun');
+  const heart = document.createElement('div');
+  heart.classList.add('inner-heart');
+  heart.innerHTML = `<svg viewBox="0 0 32 29.6" width="40" height="40">
+  <path fill="#ff4d7a" d="M23.6,0c-2.9,0-5.4,1.7-6.6,4.1..."/></svg>`;
+  heart.style.left = (40 + Math.random() * 240) + 'px';
+  heart.style.animationDelay = (Math.random() * 3) + 's';
+  sun.appendChild(heart);
+  setTimeout(() => heart.remove(), 4500);
+}
+setInterval(createSunHeart, 500);
+
+// Cartoon dolphins and sharks
+function createSeaCreature(type) {
+  const creature = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  creature.setAttribute("viewBox", "0 0 64 32");
+  creature.classList.add("sea-creature", type);
+  if (type === 'dolphin') {
+    creature.innerHTML = `<path d="M0,16 Q20,0 40,16 Q20,32 0,16 Z" />`;
+  } else {
+    creature.innerHTML = `<path d="M0,16 Q20,4 40,16 Q20,28 0,16 Z" />`;
+  }
+  document.body.appendChild(creature);
+  setTimeout(() => creature.remove(), 25000);
+}
+setInterval(() => createSeaCreature(Math.random() > 0.5 ? 'dolphin' : 'shark'), 7000);
+</script>
+</body>
+</html>
